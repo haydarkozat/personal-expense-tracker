@@ -47,4 +47,37 @@ public class ExpenseManager {
     public int getCount() {
         return expenses.size();
     }
+
+    public Expense getExpenseById(int id) {
+        return expenses.stream()
+                .filter(e -> e.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public List<Expense> getExpensesByDateRange(java.time.LocalDate from, java.time.LocalDate to) {
+        return expenses.stream()
+                .filter(e -> !e.getDate().isBefore(from) && !e.getDate().isAfter(to))
+                .sorted(java.util.Comparator.comparing(Expense::getDate))
+                .collect(Collectors.toList());
+    }
+
+    public Expense getMinExpense() {
+        return expenses.stream()
+                .min(java.util.Comparator.comparingDouble(Expense::getAmount))
+                .orElse(null);
+    }
+
+    public Expense getMaxExpense() {
+        return expenses.stream()
+                .max(java.util.Comparator.comparingDouble(Expense::getAmount))
+                .orElse(null);
+    }
+
+    public double getAverageAmount() {
+        return expenses.stream()
+                .mapToDouble(Expense::getAmount)
+                .average()
+                .orElse(0.0);
+    }
 }
