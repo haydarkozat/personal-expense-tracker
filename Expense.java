@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * Tek bir gider kaydını temsil eden model sınıfı.
@@ -59,7 +60,7 @@ public class Expense {
      * Gideri CSV satırına dönüştürür (dosyaya kaydetmek için).
      */
     public String toCsvLine() {
-        return String.format("%d,%.2f,%s,%s,%s",
+        return String.format(Locale.US, "%d,%.2f,%s,%s,%s",
                 id, amount, category.name(),
                 description.replace(",", ";"),
                 date.toString());
