@@ -1,0 +1,22 @@
+# Derlenmiş Java dosyaları
+*.class
+
+# Uygulamanın oluşturduğu veri dosyası
+expenses.csv
+
+# IDE dosyaları
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS dosyaları
+.DS_Store
+Thumbs.db
+
+# Build çıktıları
+out/
+target/
+build/
